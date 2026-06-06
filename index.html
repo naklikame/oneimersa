@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rodinný dům s bazénem a zahradou v Řevnicích u Prahy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1b2b1d;
+      background: #fff;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: #1b2b1d;
+      color: rgba(255,255,255,.88);
+      font-size: 13px;
+      padding: 0 44px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 24px; }
+    .topbar-item {
+      display: flex; align-items: center; gap: 6px;
+      text-decoration: none; color: rgba(255,255,255,.88); font-size: 13px;
+    }
+    .topbar-item svg { opacity: .75; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 7px; }
+    .stars { color: #fbbc04; letter-spacing: 1.5px; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #f0f1f3;
+      padding: 0 44px;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 26px; font-weight: 800; color: #1b2b1d; text-decoration: none; letter-spacing: -.5px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #1b2b1d; font-size: 14.5px; font-weight: 500; }
+    .nav-dropdown { display: flex; align-items: center; gap: 4px; cursor: pointer; color: #1b2b1d; font-size: 14.5px; font-weight: 500; }
+    .nav-item-dropdown { position: relative; }
+    .nav-item-dropdown:hover .dropdown-panel { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+    .nav-item-dropdown:hover .nav-dropdown { color: #80b56a; }
+
+    .dropdown-panel {
+      position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-4px);
+      padding-top: 16px; min-width: 280px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .dropdown-panel-inner {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.12), 0 1px 4px rgba(0,0,0,.06);
+      padding: 24px 28px 20px;
+    }
+    .dropdown-heading {
+      font-size: 18px; font-weight: 800; color: #1b2b1d;
+      letter-spacing: -.4px; margin-bottom: 18px;
+    }
+    .dropdown-item {
+      display: flex; flex-direction: column; gap: 3px;
+      text-decoration: none; padding: 12px 0;
+      border-top: 1px solid #f0f1f3;
+    }
+    .dropdown-item-title { font-size: 15px; font-weight: 700; color: #1b2b1d; }
+    .dropdown-item-desc { font-size: 13.5px; color: #9ca3af; font-weight: 400; }
+
+    .btn-cta {
+      background: #80b56a; color: #fff; font-family: inherit; font-size: 14px;
+      font-weight: 600; padding: 10px 20px; border-radius: 8px; text-decoration: none; white-space: nowrap;
+      transition: background .15s, transform .15s;
+    }
+    .btn-cta:hover { background: #6a9e56; transform: translateY(-1px); }
+
+    /* ── WRAPPER ── */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 44px;
+    }
+
+    /* ── HERO MEDIA ── */
+    .hero-media-wrap {
+      max-width: 1380px; margin: 0 auto; padding: 36px 44px 0;
+    }
+    .hero-media {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+    }
+    .hero-photo { border-radius: 14px; overflow: hidden; aspect-ratio: 928/502; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-map { border-radius: 14px; overflow: hidden; }
+    .hero-map iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── HERO INFO ── */
+    .hero-info {
+      max-width: 1380px; margin: 0 auto; padding: 38px 44px 0;
+    }
+    .hero-info h1 {
+      font-size: clamp(38px, 4.6vw, 66px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      color: #1b2b1d;
+      margin-bottom: 10px;
+    }
+    .hero-address {
+      font-size: 15px; color: #6b7280; font-weight: 400; margin-bottom: 22px;
+    }
+    .hero-price {
+      font-size: 28px; font-weight: 800; color: #1b2b1d; margin-bottom: 6px; letter-spacing: -.5px;
+    }
+    .hero-price-note {
+      font-size: 13.5px; color: #6b7280; margin-bottom: 28px;
+    }
+    .hero-divider { border: none; border-top: 1px solid #e5e7eb; margin-bottom: 22px; }
+    .hero-stats {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 52px;
+    }
+    .hero-stats-left { font-size: 14.5px; color: #1b2b1d; display: flex; align-items: center; gap: 10px; }
+    .hero-stats-left .dot { color: #9ca3af; }
+    .btn-inquiry {
+      background: #80b56a; color: #fff; font-family: inherit;
+      font-size: 14px; font-weight: 600;
+      padding: 12px 26px; border-radius: 100px; text-decoration: none;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: background .15s, transform .15s;
+    }
+    .btn-inquiry:hover { background: #6a9e56; transform: translateY(-1px); }
+
+    /* ── GALLERY ── */
+    .gallery-section { max-width: 1380px; margin: 0 auto; padding: 0 44px 64px; }
+    .section-heading {
+      font-size: clamp(28px, 3.2vw, 46px);
+      font-weight: 800; letter-spacing: -1.2px;
+      color: #1b2b1d; margin-bottom: 28px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 10px;
+    }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden; position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .gallery-item { cursor: pointer; }
+    .gallery-item img { transition: transform .3s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-more-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13,17,23,.55);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+    }
+    .gallery-more-overlay span {
+      color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.3px;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,.92); align-items: center; justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-img {
+      max-width: 90vw; max-height: 88vh;
+      object-fit: contain; border-radius: 8px;
+      display: block; user-select: none;
+    }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none; cursor: pointer;
+      color: #fff; font-size: 32px; line-height: 1; opacity: .7;
+      transition: opacity .15s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,.12); border: none; cursor: pointer;
+      color: #fff; width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s; backdrop-filter: blur(4px);
+    }
+    .lightbox-btn:hover { background: rgba(255,255,255,.25); }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+    .lightbox-counter {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.5); font-size: 13px; font-weight: 500;
+    }
+
+    /* ── DESCRIPTION ── */
+    .description-section { max-width: 1380px; margin: 0 auto; padding: 0 44px 72px; }
+    .description-body { position: relative; }
+    .description-body .desc-text { font-size: 15.5px; line-height: 1.75; color: #374151; }
+    .description-body .desc-text p { margin-bottom: 18px; }
+    .description-body .desc-text p:last-child { margin-bottom: 0; }
+    .desc-fade {
+      position: relative; overflow: hidden; max-height: 230px;
+    }
+    .desc-fade.expanded { max-height: none; }
+    .desc-fade::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 90px;
+      background: linear-gradient(to bottom, transparent, #fff);
+      pointer-events: none;
+    }
+    .desc-fade.expanded::after { display: none; }
+    .btn-show-more {
+      margin-top: 20px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      color: #80b56a; background: none;
+      border: 1.5px solid #d1d5db; border-radius: 100px;
+      padding: 10px 20px; cursor: pointer;
+      transition: border-color .15s, color .15s, transform .15s;
+    }
+    .btn-show-more:hover { border-color: #80b56a; transform: translateY(-1px); }
+
+    /* ── MAIN CONTENT (floorplan + details) with sticky sidebar ── */
+    .main-content {
+      max-width: 1380px; margin: 0 auto; padding: 0 44px 80px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: start;
+    }
+    .main-left { min-width: 0; }
+    .main-right { position: sticky; top: 88px; }
+
+    /* ── FLOORPLAN ── */
+    .floorplan-section { margin-bottom: 72px; }
+    .floor-label { font-size: 13px; color: #9ca3af; margin-bottom: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+    .floor-img { border: 2px solid #1b2b1d; border-radius: 4px; overflow: hidden; max-width: 560px; }
+    .floor-img img { width: 100%; display: block; }
+
+    /* ── DETAIL TABLE ── */
+    .detail-section {}
+    .detail-section .section-heading { margin-bottom: 0; }
+    .detail-top-divider { border: none; border-top: 1px solid #e5e7eb; margin: 20px 0 0; }
+    .detail-note { font-size: 14px; color: #6b7280; padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+    .detail-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 15px;
+    }
+    .detail-row-label { font-weight: 700; color: #1b2b1d; }
+    .detail-row-value { color: #374151; font-weight: 400; }
+
+    /* ── AGENT CARD ── */
+    .agent-card {
+      background: #f5f5f7; border-radius: 16px;
+      padding: 24px; display: flex; align-items: center; gap: 18px;
+      margin-bottom: 28px;
+    }
+    .agent-photo { width: 88px; height: 88px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .agent-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .agent-info { flex: 1; }
+    .agent-name { font-size: 18px; font-weight: 800; color: #1b2b1d; margin-bottom: 3px; letter-spacing: -.3px; }
+    .agent-title { font-size: 13.5px; color: #6b7280; margin-bottom: 12px; }
+    .agent-contact { display: flex; flex-direction: column; gap: 6px; }
+    .agent-contact a {
+      display: flex; align-items: center; gap: 7px;
+      text-decoration: none; font-size: 14px; font-weight: 600; color: #80b56a;
+    }
+    .agent-contact a svg { flex-shrink: 0; }
+
+    /* ── CONTACT FORM ── */
+    .contact-form-card {
+      background: #f5f5f7; border-radius: 16px; padding: 28px;
+    }
+    .contact-form-card h3 {
+      font-size: 22px; font-weight: 800; color: #1b2b1d; margin-bottom: 20px; letter-spacing: -.4px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-input, .form-textarea {
+      font-family: inherit; font-size: 14px; color: #1b2b1d;
+      background: #fff; border: 1.5px solid #e5e7eb;
+      border-radius: 10px; padding: 13px 14px; width: 100%;
+      outline: none; transition: border-color .15s;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: #9ca3af; }
+    .form-input:focus, .form-textarea:focus { border-color: #80b56a; }
+    .form-textarea { resize: vertical; min-height: 110px; margin-bottom: 10px; }
+    .form-gdpr { font-size: 12.5px; color: #6b7280; line-height: 1.6; margin-bottom: 16px; }
+    .form-gdpr a { color: #6b7280; text-decoration: underline; }
+    .btn-submit {
+      width: 100%; font-family: inherit; font-size: 15px; font-weight: 700;
+      background: #80b56a; color: #fff; border: none; cursor: pointer;
+      padding: 15px 24px; border-radius: 100px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .15s, transform .15s;
+    }
+    .btn-submit:hover { background: #6a9e56; transform: translateY(-1px); }
+
+    /* ── CTA DARK ── */
+    .cta-dark {
+      background: #1b2b1d; padding: 72px 44px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    }
+    .cta-dark h2 {
+      font-size: clamp(28px, 3.4vw, 50px);
+      font-weight: 800; color: #fff; letter-spacing: -1.2px;
+      line-height: 1.12; max-width: 680px;
+    }
+    .btn-white {
+      flex-shrink: 0;
+      background: #fff; color: #1b2b1d; font-family: inherit;
+      font-size: 15px; font-weight: 700;
+      padding: 16px 32px; border-radius: 100px; text-decoration: none; white-space: nowrap;
+      transition: background .15s, transform .15s;
+    }
+    .btn-white:hover { background: #dce6d4; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer { background: #1b2b1d; border-top: 1px solid rgba(255,255,255,.08); }
+    .footer-inner {
+      max-width: 1380px; margin: 0 auto; padding: 56px 44px 48px;
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.4fr; gap: 48px;
+    }
+    .footer-col {}
+    .footer-tagline { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.65; margin-bottom: 28px; }
+    .footer-social-label { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .social-icons { display: flex; align-items: center; gap: 10px; }
+    .social-icon {
+      width: 40px; height: 40px; background: #80b56a; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .social-icon svg { display: block; }
+    .footer-col-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 18px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,.65); text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+    .footer-contact-row {
+      display: flex; align-items: center; gap: 24px; margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .footer-contact-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13.5px; color: rgba(255,255,255,.75); text-decoration: none;
+    }
+    .footer-contact-item svg { opacity: .7; flex-shrink: 0; }
+    .footer-subscribe-label { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .footer-email-input {
+      font-family: inherit; font-size: 14px; color: #1b2b1d;
+      background: #fff; border: none; border-radius: 10px;
+      padding: 13px 16px; width: 100%; outline: none; margin-bottom: 10px;
+    }
+    .footer-email-input::placeholder { color: #9ca3af; }
+    .footer-gdpr { font-size: 12px; color: rgba(255,255,255,.4); line-height: 1.6; margin-bottom: 16px; }
+    .footer-gdpr a { color: rgba(255,255,255,.4); text-decoration: underline; }
+    .btn-subscribe {
+      font-family: inherit; font-size: 14.5px; font-weight: 700;
+      background: #80b56a; color: #fff; border: none; cursor: pointer;
+      padding: 13px 24px; border-radius: 100px;
+      display: flex; align-items: center; gap: 7px;
+      transition: background .15s, transform .15s;
+    }
+    .btn-subscribe:hover { background: #6a9e56; transform: translateY(-1px); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 20px 44px; text-align: center;
+      font-size: 13px; color: rgba(255,255,255,.3);
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="tel:+420333222111" class="topbar-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +420 333 222 111
+    </a>
+    <a href="mailto:ondrej.havelka@imersa.cz" class="topbar-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      ondrej.havelka@imersa.cz
+    </a>
+  </div>
+  <div class="topbar-right">
+    <svg width="16" height="16" viewBox="0 0 48 48">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+    <span class="stars">★★★★★</span>
+    <span>4.8 na základě 61+ recenzí</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="/" class="logo">OH.</a>
+  <ul class="nav-links">
+    <li><a href="#">O mně</a></li>
+    <li><a href="#">Reference</a></li>
+    <li><a href="#">Kontakt</a></li>
+    <li class="nav-item-dropdown">
+      <span class="nav-dropdown">Služby
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+      <div class="dropdown-panel">
+        <div class="dropdown-panel-inner">
+        <p class="dropdown-heading">S čím vám pomůžu</p>
+        <a href="#" class="dropdown-item">
+          <span class="dropdown-item-title">Chci prodat</span>
+          <span class="dropdown-item-desc">Zařídím prodej a vyjednám lepší cenu.</span>
+        </a>
+        <a href="#" class="dropdown-item">
+          <span class="dropdown-item-title">Chci odhad</span>
+          <span class="dropdown-item-desc">Dám vám jasnou představu o ceně.</span>
+        </a>
+        <a href="#" class="dropdown-item">
+          <span class="dropdown-item-title">Chci pronajmout</span>
+          <span class="dropdown-item-desc">Najdu spolehlivého nájemníka za výhodných podmínek.</span>
+        </a>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <a href="#kontakt" class="btn-cta">Chci prodávat s Ondřejem</a>
+</nav>
+
+<!-- HERO MEDIA -->
+<div class="hero-media-wrap">
+  <div class="hero-media">
+    <div class="hero-photo">
+      <img src="images/hero.jpg" alt="Rodinný dům s bazénem a zahradou v Řevnicích" />
+    </div>
+    <div class="hero-map">
+      <iframe
+        src="https://maps.google.com/maps?q=%C5%99evnice+252+30&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa nemovitosti">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- HERO INFO -->
+<div class="hero-info">
+  <h1>Rodinný dům s bazénem a zahradou v Řevnicích u Prahy</h1>
+  <p class="hero-address">náměstí Krále Jiřího 12, 252 30 Řevnice</p>
+  <p class="hero-price">14.900.000 Kč</p>
+  <p class="hero-price-note">Cena je konečná a zahrnuje veškeré náklady spojené se zprostředkováním prodeje</p>
+  <hr class="hero-divider" />
+  <div class="hero-stats">
+    <div class="hero-stats-left">
+      Stav nabídky: Aktivní
+      <span class="dot">·</span>
+      <strong>Podlahová plocha:</strong> 385 m²
+    </div>
+    <a href="#kontakt" class="btn-inquiry">Mám dotaz k nemovitosti ›</a>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <h2 class="section-heading">Fotografie nemovitosti</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="images/gallery/01.jpg" alt="Foto 1" /></div>
+    <div class="gallery-item"><img src="images/gallery/02.jpg" alt="Foto 2" /></div>
+    <div class="gallery-item"><img src="images/gallery/03.jpg" alt="Foto 3" /></div>
+    <div class="gallery-item"><img src="images/gallery/04.jpg" alt="Foto 4" /></div>
+    <div class="gallery-item"><img src="images/gallery/05.jpg" alt="Foto 5" /></div>
+    <div class="gallery-item"><img src="images/gallery/06.jpg" alt="Foto 6" /></div>
+    <div class="gallery-item"><img src="images/gallery/07.jpg" alt="Foto 7" /></div>
+    <div class="gallery-item"><img src="images/gallery/08.jpg" alt="Foto 8" /></div>
+    <div class="gallery-item"><img src="images/gallery/09.jpg" alt="Foto 9" /></div>
+    <div class="gallery-item"><img src="images/gallery/10.jpg" alt="Foto 10" /></div>
+    <div class="gallery-item"><img src="images/gallery/11.jpg" alt="Foto 11" /></div>
+    <div class="gallery-item"><img src="images/gallery/12.jpg" alt="Foto 12" /></div>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+<section class="description-section">
+  <h2 class="section-heading">O této nemovitosti</h2>
+  <div class="description-body">
+    <div class="desc-fade" id="descFade">
+      <div class="desc-text">
+        <p>Nabízíme prostorný <strong>rodinný dům s užitnou plochou 385&nbsp;m²</strong> na slunném pozemku <strong>1&nbsp;449&nbsp;m²</strong> v oblíbených Řevnicích. <strong>Zastřešená terasa, soukromý bazén a vzrostlá zahrada</strong> tvoří zázemí pro klidné rodinné bydlení s přímým přístupem k přírodě.</p>
+        <p>Dům prošel <strong>postupnou rekonstrukcí v letech 2021–2023</strong> — vyměněna střecha, okna, podlahy i veškeré instalace. Vnitřní dispozice nabízí <strong>5 ložnic, dva obývací prostory a prostornou kuchyni</strong> s výhledem do zahrady. Stav je ihned obyvatelný.</p>
+        <p>Vytápění zajišťuje <strong>plynový kondenzační kotel doplněný solárními kolektory</strong> na ohřev vody. Dům má nízkou energetickou náročnost a roční náklady na vytápění jsou pro svou velikost nadstandardně nízké. Dvougaráž a krytý přístřešek pro další vozidlo jsou samozřejmostí.</p>
+        <p>Řevnice jsou vyhledávanou rodinnou lokalitou <strong>25 km jihozápadně od Prahy</strong>. Přímé vlakové spojení na Praha hl. n. za 28 minut, základní škola, školka a veškerá vybavenost v docházkové vzdálenosti. Cyklostezka podél Berounky přímo za domem.</p>
+      </div>
+    </div>
+    <button class="btn-show-more" id="btnShowMore" onclick="toggleDesc()">Zobrazit více</button>
+  </div>
+</section>
+
+<!-- MAIN CONTENT: Zaměření + Detail + Sticky sidebar -->
+<div class="main-content">
+  <div class="main-left">
+
+    <!-- ZAMĚŘENÍ -->
+    <div class="floorplan-section">
+      <h2 class="section-heading">Půdorysy</h2>
+      <div class="floor-img" style="margin-top:20px;">
+        <img src="images/floorplans/pudorys-1pp.jpg" alt="Půdorys 1. podzemního podlaží" />
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="detail-section" id="kontakt">
+      <h2 class="section-heading">Parametry nemovitosti</h2>
+      <hr class="detail-top-divider" />
+      <p class="detail-note">Cena je konečná a zahrnuje veškeré náklady spojené se zprostředkováním prodeje</p>
+      <div class="detail-row"><span class="detail-row-label">Druh vlastnictví</span><span class="detail-row-value">Osobní</span></div>
+      <div class="detail-row"><span class="detail-row-label">Podlahová plocha</span><span class="detail-row-value">385</span></div>
+      <div class="detail-row"><span class="detail-row-label">Plocha pozemku</span><span class="detail-row-value">1449 m²</span></div>
+      <div class="detail-row"><span class="detail-row-label">Počet podlaží</span><span class="detail-row-value">3</span></div>
+      <div class="detail-row"><span class="detail-row-label">Stav nemovitosti</span><span class="detail-row-value">Ve výstavbě</span></div>
+      <div class="detail-row"><span class="detail-row-label">Umístění</span><span class="detail-row-value">Klidná část obce</span></div>
+      <div class="detail-row"><span class="detail-row-label">Konstrukce budovy</span><span class="detail-row-value">Cihlová</span></div>
+      <div class="detail-row"><span class="detail-row-label">Druh zástavby v okolí</span><span class="detail-row-value">Rodinné domy</span></div>
+      <div class="detail-row"><span class="detail-row-label">Terasa</span><span class="detail-row-value">Ano</span></div>
+      <div class="detail-row"><span class="detail-row-label">Bazén</span><span class="detail-row-value">Ano</span></div>
+      <div class="detail-row"><span class="detail-row-label">Garáž</span><span class="detail-row-value">Ano</span></div>
+    </div>
+
+  </div>
+
+  <!-- STICKY SIDEBAR -->
+  <div class="main-right">
+    <!-- Agent card -->
+    <div class="agent-card">
+      <div class="agent-photo">
+        <img src="images/makler.jpg" alt="Ondřej Havelka" />
+      </div>
+      <div class="agent-info">
+        <p class="agent-name">Ondřej Havelka</p>
+        <p class="agent-title">Licencovaný realitní makléř</p>
+        <div class="agent-contact">
+          <a href="tel:+420333222111">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +420 333 222 111
+          </a>
+          <a href="mailto:ondrej.havelka@imersa.cz">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            ondrej.havelka@imersa.cz
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact form -->
+    <div class="contact-form-card">
+      <h3>Chcete více informací?</h3>
+      <div class="form-row">
+        <input class="form-input" type="text" placeholder="Jméno" />
+        <input class="form-input" type="text" placeholder="Příjmení" />
+      </div>
+      <div class="form-row">
+        <input class="form-input" type="email" placeholder="E-mail" />
+        <input class="form-input" type="tel" placeholder="Telefon" />
+      </div>
+      <div class="form-row full">
+        <textarea class="form-textarea" placeholder="Máte otázku k této nabídce?"></textarea>
+      </div>
+      <p class="form-gdpr">Odesláním formuláře souhlasíte se <a href="#">zpracováním osobních údajů</a> za účelem vyřízení vaší zprávy.</p>
+      <button class="btn-submit">
+        Odeslat zprávu
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CTA DARK -->
+<section class="cta-dark">
+  <h2>Chcete prodat rychle<br>a za správnou cenu?</h2>
+  <a href="#" class="btn-white">Spojte se se mnou</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <!-- Col 1 -->
+    <div class="footer-col">
+      <p class="footer-tagline">Pomáhám klientům prodávat a pronajímat<br>nemovitosti ve Středočeském kraji a okolí Prahy.</p>
+      <p class="footer-social-label">Sledujte mě</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#80b56a"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Col 2 -->
+    <div class="footer-col">
+      <p class="footer-col-title">Menu</p>
+      <ul class="footer-links">
+        <li><a href="#">O mně</a></li>
+        <li><a href="#">Reference</a></li>
+        <li><a href="#">Kontakt</a></li>
+        <li><a href="#">Služby</a></li>
+        <li><a href="#">GDPR</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3 -->
+    <div class="footer-col">
+      <p class="footer-col-title">Realitní služby</p>
+      <ul class="footer-links">
+        <li><a href="#">Chci prodat</a></li>
+        <li><a href="#">Chci odhad</a></li>
+        <li><a href="#">Chci pronajmout</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 4 -->
+    <div class="footer-col">
+      <p class="footer-col-title">Kontaktujte mě</p>
+      <div class="footer-contact-row">
+        <a href="tel:+420333222111" class="footer-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +420 333 222 111
+        </a>
+        <a href="mailto:ondrej.havelka@imersa.cz" class="footer-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          ondrej.havelka@imersa.cz
+        </a>
+      </div>
+      <p class="footer-subscribe-label">Přihlaste se k odběru</p>
+      <input class="footer-email-input" type="email" placeholder="Zadejte váš e-mail" />
+      <p class="footer-gdpr">Vaše soukromí plně respektuji. Údaje slouží výhradně k odeslání novinek a jsou chráněny dle pravidel <a href="#">GDPR</a>.</p>
+      <button class="btn-subscribe">
+        Odebírat
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Ondřej Havelka — Imersa. Všechna práva vyhrazena.</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">&#x2715;</button>
+  <button class="lightbox-btn lightbox-prev" id="lbPrev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <img class="lightbox-img" id="lbImg" src="" alt="" />
+  <button class="lightbox-btn lightbox-next" id="lbNext">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <div class="lightbox-counter" id="lbCounter"></div>
+</div>
+
+<script>
+  // Lightbox + dynamická galerie — počítá jen reálně načtené fotky
+  const GRID_LIMIT = 8;
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCounter = document.getElementById('lbCounter');
+  let validItems = [];
+  let current = 0;
+
+  function buildGallery() {
+    // Sesbírat jen položky jejichž obrázek se načetl
+    validItems = Array.from(document.querySelectorAll('.gallery-item')).filter(item => {
+      const img = item.querySelector('img');
+      return img && img.naturalWidth > 0;
+    });
+
+    // Skrýt neplatné položky
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const img = item.querySelector('img');
+      if (!img || img.naturalWidth === 0) item.style.display = 'none';
+    });
+
+    // Zobrazit max GRID_LIMIT, zbytek skrýt
+    validItems.forEach((item, i) => {
+      item.style.display = i < GRID_LIMIT ? '' : 'none';
+    });
+
+    // Overlay na poslední viditelné dlaždici
+    const existing = document.querySelector('.gallery-more-overlay');
+    if (existing) existing.remove();
+
+    const hiddenCount = validItems.length - GRID_LIMIT;
+    if (hiddenCount > 0) {
+      const overlay = document.createElement('div');
+      overlay.className = 'gallery-more-overlay';
+      overlay.innerHTML = '<span>+ ' + hiddenCount + ' dalších</span>';
+      validItems[GRID_LIMIT - 1].appendChild(overlay);
+    }
+
+    // Navázat click na všechny validní položky
+    validItems.forEach((item, i) => {
+      item.style.cursor = 'pointer';
+      item.onclick = () => openLightbox(i);
+    });
+  }
+
+  function openLightbox(index) {
+    current = index;
+    const img = validItems[current].querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCounter.textContent = (current + 1) + ' / ' + validItems.length;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function showPrev() { current = (current - 1 + validItems.length) % validItems.length; openLightbox(current); }
+  function showNext() { current = (current + 1) % validItems.length; openLightbox(current); }
+
+  // Počkat až se všechny obrázky pokusí načíst
+  const allImgs = Array.from(document.querySelectorAll('.gallery-item img'));
+  let pending = allImgs.length;
+  function onImgSettled() { if (--pending === 0) buildGallery(); }
+  allImgs.forEach(img => {
+    if (img.complete) { onImgSettled(); }
+    else { img.addEventListener('load', onImgSettled); img.addEventListener('error', onImgSettled); }
+  });
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', showPrev);
+  document.getElementById('lbNext').addEventListener('click', showNext);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPrev();
+    if (e.key === 'ArrowRight') showNext();
+  });
+
+  function toggleDesc() {
+    const fade = document.getElementById('descFade');
+    const btn = document.getElementById('btnShowMore');
+    const expanded = fade.classList.toggle('expanded');
+    btn.textContent = expanded ? 'Zobrazit méně' : 'Zobrazit více';
+  }
+</script>
+
+</body>
+</html>
